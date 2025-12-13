@@ -1,0 +1,12 @@
+#query 5 - Top 10 Happiest Countries in 2019
+
+top10 = df19.nlargest(10, 'Score')
+
+plt.figure(figsize=(10,6))
+sns.barplot(data=top10, x='Score', y='Country or region', palette='viridis')
+
+plt.title("Top 10 Happiest Countries in 2019", fontsize=16)
+plt.xlabel("Happiness Score")
+plt.ylabel("Country")
+plt.tight_layout()
+plt.show()
