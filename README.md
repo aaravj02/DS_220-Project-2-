@@ -5,6 +5,7 @@ In this project, we analyzed the World Happiness Report (2019) dataset to unders
 
 
 Our analysis revealed several clear patterns:
+
 Wealth and health are the strongest drivers of happiness. Countries with higher GDP per capita and longer life expectancy consistently achieved higher happiness scores.
 
 
