@@ -10,3 +10,17 @@ plt.xlabel("Happiness Score")
 plt.ylabel("Country")
 plt.tight_layout()
 plt.show()
+
+
+#query 6 - Average happiness score by region
+
+region_avg = df19.groupby('Region')['Score'].mean().reset_index().sort_values('Score', ascending=False)
+
+plt.figure(figsize=(12,6))
+sns.barplot(data=region_avg, x='Score', y='Region', palette='coolwarm')
+
+plt.title("Average Happiness Score by Region (2019)", fontsize=16)
+plt.xlabel("Average Score")
+plt.ylabel("Region")
+plt.tight_layout()
+plt.show()
