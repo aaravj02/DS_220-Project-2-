@@ -24,3 +24,32 @@ plt.xlabel("Average Score")
 plt.ylabel("Region")
 plt.tight_layout()
 plt.show()
+
+
+# Query 7 Relationship Between GDP per Capita and Happiness Score
+
+plt.figure(figsize=(10,6))
+sns.regplot(data=df19, x='GDP per capita', y='Score', scatter_kws={'alpha':0.6}, line_kws={'color':'red'})
+
+plt.title("GDP per Capita vs Happiness Score (2019)", fontsize=16)
+plt.xlabel("GDP per Capita")
+plt.ylabel("Happiness Score")
+plt.tight_layout()
+plt.show()
+
+#Query 8  Which Factor Contributes the Most to Happiness?
+
+factors = ['GDP per capita','Social support','Healthy life expectancy',
+           'Freedom to make life choices','Generosity','Perceptions of corruption']
+
+correlations = df19[factors + ['Score']].corr()['Score'].drop('Score').sort_values(ascending=False)
+
+plt.figure(figsize=(10,6))
+sns.barplot(x=correlations.values, y=correlations.index, palette='crest')
+
+plt.title("Which Factors Correlate Most With Happiness Score (2019)", fontsize=16)
+plt.xlabel("Correlation with Happiness Score")
+plt.ylabel("Factors")
+plt.tight_layout()
+plt.show()
+
